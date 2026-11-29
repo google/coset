@@ -161,6 +161,31 @@ fn test_header_encode() {
             ),
         ),
         (
+            // RFC 9995 hash envelope: payload-hash-alg (258) is critical.
+            HeaderBuilder::new()
+                .add_critical(iana::HeaderParameter::PayloadHashAlg)
+                .value(
+                    iana::HeaderParameter::PayloadHashAlg as i64,
+                    Value::from(iana::Algorithm::SHA_384 as i64),
+                )
+                .value(
+                    iana::HeaderParameter::PreimageContentType as i64,
+                    Value::Text("text/plain".to_owned()),
+                )
+                .build(),
+            concat!(
+                "a3", // 3-map
+                "02",
+                "81",
+                "190102", // crit => 1-arr [258]
+                "190102",
+                "382a",   // 258 (payload-hash-alg) => -43 (SHA-384)
+                "190103", // 259 (preimage-content-type)
+                "6a",
+                "746578742f706c61696e", // => "text/plain"
+            ),
+        ),
+        (
             Header {
                 rest: vec![(Label::Int(33), Value::Bytes(vec![1, 2, 3]))],
                 ..Default::default()
