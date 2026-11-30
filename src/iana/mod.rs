@@ -153,6 +153,20 @@ iana_registry! {
         ///
         /// Associated value of type array
         CuphOwnerPubKey: 257,
+        /// The hash algorithm used to produce the payload of a COSE_Sign1
+        ///
+        /// Associated value of type int
+        PayloadHashAlg: 258,
+        /// The content-format number or content-type (media-type name) of data that has been
+        /// hashed to produce the payload of the COSE_Sign1
+        ///
+        /// Associated value of type uint / tstr
+        PreimageContentType: 259,
+        /// The string or URI hint for the location of the data hashed to produce the payload of a
+        /// COSE_Sign1
+        ///
+        /// Associated value of type tstr
+        PayloadLocation: 260,
     }
 }
 
