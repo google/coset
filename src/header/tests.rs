@@ -161,7 +161,8 @@ fn test_header_encode() {
             ),
         ),
         (
-            // RFC 9995 hash envelope: payload-hash-alg (258) is critical.
+            // RFC 9995 hash envelope headers, with payload-hash-alg (258) also marked
+            // critical. RFC 9995 does not require that; a profile may choose it.
             HeaderBuilder::new()
                 .add_critical(iana::HeaderParameter::PayloadHashAlg)
                 .value(
