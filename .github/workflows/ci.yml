@@ -21,7 +21,7 @@ jobs:
           - nightly-2025-04-01
     steps:
       - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: ${{ matrix.rust }}
           components: rustfmt
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
         with:
           submodules: true
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: ${{ matrix.rust }}
           components: rustfmt
@@ -59,7 +59,7 @@ jobs:
       - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
         with:
           submodules: true
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: ${{ matrix.rust }}
           components: rustfmt
@@ -80,7 +80,7 @@ jobs:
           - nightly-2025-04-01
     steps:
       - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: ${{ matrix.rust }}
           components: rustfmt
@@ -98,7 +98,7 @@ jobs:
       - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
         with:
           submodules: true
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: ${{ matrix.rust }}
           components: rustfmt
@@ -112,13 +112,7 @@ jobs:
       - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
       - uses: actions/setup-go@6edd4406fa81c3da01a34fa6f6343087c207a568 # v3.5.0
       - run: go install github.com/campoy/embedmd@97c13d6
-      - uses: ruby/setup-ruby@c04af2bb7258bb6a03df1d3c1865998ac9390972 # v1.194.0
-        with:
-          ruby-version: '2.7'
-          bundler-cache: true
-      - run: gem install mixlib-shellout -v 3.3.8
-      - run: gem install mdl -v 0.14.0
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: nightly-2025-04-01
           components: rustfmt
@@ -129,7 +123,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: stable
           components: rustfmt, clippy
@@ -140,7 +134,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: stable
       - run: RUSTDOCFLAGS="-Dwarnings" cargo doc --no-deps --document-private-items
@@ -149,7 +143,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: nightly-2025-04-01
           components: rustfmt
@@ -160,7 +154,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: stable
           components: rustfmt
@@ -174,7 +168,7 @@ jobs:
         with:
           submodules: true
           fetch-depth: 0
-      - uses: dtolnay/rust-toolchain@a3ac054b2e7d62f514aa1bd57e3508c522fe772d # 1.68.2
+      - uses: dtolnay/rust-toolchain@ed7099546b0998037a9c9a7614374e5bca464a11 # 1.68.2
         with:
           toolchain: stable
           components: rustfmt
