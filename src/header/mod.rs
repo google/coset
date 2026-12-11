@@ -19,8 +19,7 @@
 use crate::{
     cbor::value::Value,
     common::AsCborValue,
-    iana,
-    iana::EnumI64,
+    iana::{self, EnumI64, WithPrivateRange},
     util::{cbor_type_error, to_cbor_array, ValueTryAs},
     Algorithm, CborSerializable, CoseError, CoseSignature, Label, RegisteredLabelWithPrivate,
     Result,
@@ -346,6 +345,22 @@ impl HeaderBuilder {
     #[must_use]
     pub fn algorithm(self, alg: iana::Algorithm) -> Self {
         self.algorithm_label(alg.into())
+    }
+
+    /// Set a private-use algorithm identifier.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`CoseError::UnexpectedItem`] if `alg` is greater than or equal to
+    /// [`iana::ALGORITHM_PRIVATE_USE_MAX`].
+    pub fn try_private_algorithm(self, alg: i64) -> Result<Self> {
+        if !iana::Algorithm::is_private(alg) {
+            return Err(CoseError::UnexpectedItem(
+                "non-private algorithm identifier",
+                "private-use algorithm identifier",
+            ));
+        }
+        Ok(self.algorithm_label(Algorithm::PrivateUse(alg)))
     }
 
     /// Set the algorithm.
