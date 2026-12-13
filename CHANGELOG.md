@@ -4,6 +4,7 @@
 
 - Add `X5Chain` type, with `Header::x5chain()` and `HeaderBuilder::x5chain()` helpers for the
   `x5chain` header parameter (RFC 9360).
+- Add `HeaderBuilder::try_private_algorithm()` to validate and set private-use algorithm identifiers.
 
 ## 0.4.2 - 2026-03-02
 
