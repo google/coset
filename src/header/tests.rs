@@ -559,6 +559,33 @@ fn test_header_builder() {
 }
 
 #[test]
+fn test_header_builder_try_private_algorithm() {
+    for alg in [-65_537, i64::MIN] {
+        let header = HeaderBuilder::new()
+            .algorithm(iana::Algorithm::A128GCM)
+            .try_private_algorithm(alg)
+            .unwrap()
+            .build();
+        let decoded = Header::from_slice(&header.to_vec().unwrap()).unwrap();
+
+        assert_eq!(decoded.alg, Some(Algorithm::PrivateUse(alg)));
+    }
+}
+
+#[test]
+fn test_header_builder_try_private_algorithm_rejects_non_private_values() {
+    for alg in [-65_536, iana::Algorithm::A128GCM.to_i64()] {
+        let result = HeaderBuilder::new().try_private_algorithm(alg);
+        assert!(
+            matches!(result, Err(CoseError::UnexpectedItem(..))),
+            "unexpected result for {}: {:?}",
+            alg,
+            result
+        );
+    }
+}
+
+#[test]
 #[should_panic]
 fn test_header_builder_core_param_panic() {
     // Attempting to set a core header parameter (in range [1,7]) via `.param()` panics.
