@@ -835,10 +835,28 @@ iana_registry! {
         EatUcsCbor: 267,
         /// application/eat-ucs+json
         EatUcsJson: 268,
+        /// application/coap-eap
+        CoapEap: 269,
+        /// application/suit-report+cose
+        SuitReportCose: 270,
         /// application/dots+cbor
         DotsCbor: 271,
         /// application/missing-blocks+cbor-seq
         MissingBlocksCborSeq: 272,
+        /// application/cmw+cbor
+        CmwCbor: 273,
+        /// application/cmw+json
+        CmwJson: 274,
+        /// application/cmw+cose
+        CmwCose: 275,
+        /// application/cmw+jws
+        CmwJws: 276,
+        /// application/scitt-statement+cose
+        ScittStatementCose: 277,
+        /// application/scitt-receipt+cose
+        ScittReceiptCose: 278,
+        /// application/statuslist+cwt
+        StatuslistCwt: 279,
         /// application/pkcs7-mime; smime-type=server-generated-key
         Pkcs7MimeSmimeTypeServerGeneratedKey: 280,
         /// application/pkcs7-mime; smime-type=certs-only
@@ -859,6 +877,34 @@ iana_registry! {
         AifCbor: 290,
         /// application/aif+json
         AifJson: 291,
+        /// application/aif+cbor;toid=CRI-local-part
+        AifCborCriLocalPart: 292,
+        /// application/measured-component+cbor
+        MeasuredComponentCbor: 295,
+        /// application/measured-component+json
+        MeasuredComponentJson: 296,
+        /// application/aif+cbor;toid=oscore-gname;tperm=oscore-gperm
+        AifCborOscoreGname: 297,
+        /// application/aif+json;toid=oscore-gname;tperm=oscore-gperm
+        AifJsonOscoreGname: 298,
+        /// application/cose-c509-cert+cbor
+        CoseC509CertCbor: 299,
+        /// application/cose-c509+cbor
+        CoseC509Cbor: 300,
+        /// application/cose-c509+cbor;usage=chain
+        CoseC509CborChain: 301,
+        /// application/cose-c509-pkcs10+cbor
+        CoseC509Pkcs10Cbor: 302,
+        /// application/cose-c509-crtemplate+cbor
+        CoseC509CrtemplateCbor: 303,
+        /// application/cose-c509-privkey+cbor
+        CoseC509PrivkeyCbor: 304,
+        /// application/cose-c509-pem+cbor
+        CoseC509PemCbor: 305,
+        /// application/cose-certhash+cbor
+        CoseCerthashCbor: 306,
+        /// application/cose-certhash+cbor;usage=c509
+        CoseCerthashCborC509: 307,
         /// application/senml+xml
         SenmlXml: 310,
         /// application/sensml+xml
@@ -875,6 +921,10 @@ iana_registry! {
         TdJson: 432,
         /// application/tm+json
         TmJson: 433,
+        /// application/sdf+json
+        SdfJson: 434,
+        /// application/dns-message
+        DnsMessage: 553,
         /// application/uccs+cbor
         UccsCbor: 601,
         /// application/vnd.ocf+cbor
@@ -887,10 +937,24 @@ iana_registry! {
         EatCwtTfm: 10003,
         /// application/eat+cwt
         EatCwtLegacy: 10004,
+        /// application/vnd.oms.cellular-cose-content+cbor
+        VndOmsCellularCoseContentCbor: 10006,
+        /// application/syslog-msg
+        SyslogMsg: 10007,
+        /// application/toc+cbor
+        TocCbor: 10570,
+        /// application/ce+cbor
+        CeCbor: 10571,
         /// application/json deflate
         JsonDeflate: 11050,
         /// application/cbor deflate
         CborDeflate: 11060,
+        /// text/plain;charset=utf-8 zstd
+        TextPlainUtf8Zstd: 12000,
+        /// application/xml zstd
+        XmlZstd: 12041,
+        /// application/json zstd
+        JsonZstd: 12050,
         /// application/vnd.oma.lwm2m+tlv
         VndOmaLwm2mTlv: 11542,
         /// application/vnd.oma.lwm2m+json
@@ -899,6 +963,14 @@ iana_registry! {
         VndOmaLwm2mCbor: 11544,
         /// text/css
         TextCss: 20000,
+        /// application/vnd.as207960.vas.config+jer
+        VndAs207960VasConfigJer: 20001,
+        /// application/vnd.as207960.vas.config+uper
+        VndAs207960VasConfigUper: 20002,
+        /// application/vnd.as207960.vas.tap+jer
+        VndAs207960VasTapJer: 20003,
+        /// application/vnd.as207960.vas.tap+uper
+        VndAs207960VasTapUper: 20004,
         /// image/svg+xml
         ImageSvgXml: 30000,
     }
